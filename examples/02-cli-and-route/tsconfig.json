@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "bun"]
+  },
+  "include": ["src", "bin", "test", "alchemy.run.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,8 @@
+// A planted violation. scripts/lint.ts copies it into an example-shaped directory and fails unless Hera's rules report both lines below.
+// It proves the per-example configs load the rules and that their globs match.
+import * as Effect from "effect/Effect"
+
+export const planted = Effect.gen(function* () {
+  return 1
+})
+export const run = Effect.runPromise(planted)

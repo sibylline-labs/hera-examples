@@ -1,0 +1,20 @@
+schema: gates-policy@2
+packs:
+  - launch-readiness@1
+config:
+  # examples/02 is the one example that ships a binary, so it stands for the catalogue here: its
+  # documented commands must exist, and its tarball must install from npm into an empty directory.
+  launch-readiness/public-cli-parity:
+    package_dir: examples/02-cli-and-route
+    doc_files: ["README.md", "examples/02-cli-and-route/README.md"]
+  launch-readiness/clean-room-install:
+    package_dir: examples/02-cli-and-route
+    smoke_commands:
+      - ["widgets", "--help"]
+      - ["widgets", "list", "--output", "json"]
+rules:
+  - id: launch-readiness
+    when:
+      always: true
+    require:
+      - launch-readiness@1

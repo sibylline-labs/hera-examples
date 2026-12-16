@@ -1,0 +1,4 @@
+# Hera's ast-grep rules match `src/**` and `test/**` relative to this file, so each example
+# carries its own config. A config at the repo root would match nothing under examples/.
+ruleDirs:
+  - node_modules/@sibylline-labs/hera/rules/ast-grep

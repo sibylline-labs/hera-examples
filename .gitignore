@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.alchemy/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.dev.vars
+.DS_Store
+data/scratch/

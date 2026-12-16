@@ -1,0 +1,28 @@
+{
+  "name": "@hera-examples/01-simple-api",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "ast-grep scan",
+    "test": "vitest run --test-timeout=30000",
+    "dev": "alchemy dev",
+    "deploy": "alchemy deploy"
+  },
+  "dependencies": {
+    "@sibylline-labs/hera": "0.3.0",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@ast-grep/cli": "0.51.4",
+    "@cloudflare/vitest-plugin": "1.12.0",
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "alchemy": "2.0.0-beta.88",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

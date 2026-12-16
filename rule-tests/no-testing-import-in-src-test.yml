@@ -1,0 +1,12 @@
+id: no-testing-import-in-src
+valid:
+  - import { Hera } from "@sibylline-labs/hera"
+  - import { HeraAgentModels } from "@sibylline-labs/hera/agent"
+  - const label = "@sibylline-labs/hera/testing"
+invalid:
+  - import { HeraTest } from "@sibylline-labs/hera/testing"
+  - import { HeraAgentTest } from "@sibylline-labs/hera/testing/agent"
+  - import { createSoftAuthenticator } from "@sibylline-labs/mandate/testing"
+  - import { env } from "cloudflare:test"
+  - export * from "@sibylline-labs/hera/testing/durable-object"
+  - const m = await import("@sibylline-labs/hera/testing")

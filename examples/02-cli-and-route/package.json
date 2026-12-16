@@ -1,0 +1,42 @@
+{
+  "name": "widgets-cli",
+  "version": "0.1.0",
+  "description": "One Effect contract served as a HAL route and a matching CLI verb (a hera-examples sample).",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "widgets": "./bin/widgets.ts"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "bun": ">=1.2"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "ast-grep scan",
+    "test": "vitest run --test-timeout=30000",
+    "dev": "alchemy dev",
+    "deploy": "alchemy deploy"
+  },
+  "dependencies": {
+    "@sibylline-labs/hera": "0.3.0",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@ast-grep/cli": "0.51.4",
+    "@cloudflare/vitest-plugin": "1.12.0",
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@types/bun": "1.4.5",
+    "alchemy": "2.0.0-beta.88",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
