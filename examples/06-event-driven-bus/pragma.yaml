@@ -1,0 +1,4 @@
+# Opts src/ into the architecture graph. The edges themselves are declared in the code.
+service: wake-relay
+discover:
+  paths: [src]
