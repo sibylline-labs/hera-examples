@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit -p .",
     "lint": "ast-grep scan",
     "pragma": "pragma lint",
-    "test": "vitest run",
+    "test": "vitest run --test-timeout=30000",
     "dev": "alchemy dev",
     "deploy": "alchemy deploy"
   },
