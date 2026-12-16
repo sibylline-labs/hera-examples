@@ -1,0 +1,6 @@
+# Repo rules, scanned from the root. Hera's own rules match `src/**` relative to their config,
+# so each example carries an `sgconfig.yml` that loads them (scripts/lint.ts runs both).
+ruleDirs:
+  - rules
+testConfigs:
+  - testDir: rule-tests

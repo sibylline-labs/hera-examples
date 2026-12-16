@@ -1,0 +1,20 @@
+id: no-testing-import-in-src
+language: TypeScript
+severity: error
+message: >-
+  Deployable example code must not import a test double. Keep `@sibylline-labs/hera/testing*`,
+  `@sibylline-labs/mandate/testing` and `cloudflare:test` in test/, so a scripted model or a
+  soft authenticator never ships in a Worker.
+files:
+  - "examples/*/src/**/*.ts"
+  - "examples/*/bin/**/*.ts"
+rule:
+  any:
+    - kind: string
+      regex: ^["'](@sibylline-labs/hera/testing(/[^"']*)?|@sibylline-labs/mandate/testing|cloudflare:test)["']$
+      inside:
+        any:
+          - kind: import_statement
+          - kind: export_statement
+          - kind: call_expression
+        stopBy: end
