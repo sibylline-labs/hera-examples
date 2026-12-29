@@ -13,6 +13,7 @@
     "test": "bun scripts/test.ts",
     "smoke": "bun scripts/stack-smoke.ts",
     "scrub-check": "bun scripts/scrub-check.ts",
+    "ci": "bun scripts/ci.ts",
     "check": "bun run typecheck && bun run lint && bun run test && bun run smoke && bun run scrub-check"
   },
   "devDependencies": {
