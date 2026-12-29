@@ -10,30 +10,21 @@ export interface Env {
   /**
    * The Standard Webhooks secret deliveries are signed with. Unset: every delivery is refused 401.
    *
-   * @pragma:key
-   *   type: secret
-   *   owner: wake-relay
-   *   required: false
+   * @pragma:key srn:secret:wake-relay/WEBHOOK_SECRET
    */
   readonly WEBHOOK_SECRET?: string
 
   /**
    * The bus's base URL. There is no default host: unless both bus values are set, nothing is sent.
    *
-   * @pragma:key
-   *   type: plain
-   *   owner: wake-relay
-   *   required: false
+   * @pragma:key srn:config:wake-relay/BUS_URL
    */
   readonly BUS_URL?: string
 
   /**
    * The bearer token for the bus.
    *
-   * @pragma:key
-   *   type: secret
-   *   owner: wake-relay
-   *   required: false
+   * @pragma:key srn:secret:wake-relay/BUS_TOKEN
    */
   readonly BUS_TOKEN?: string
 }

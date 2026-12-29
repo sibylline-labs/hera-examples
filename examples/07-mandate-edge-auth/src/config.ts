@@ -14,8 +14,8 @@ export interface Env {
 }
 
 /** `scheme://host[:port]` with no path or trailing slash, the form `URL.origin` prints. */
-const Origin = Schema.String.check(Schema.isPattern(/^https?:\/\/[^/\s]+$/))
-const Coordinate = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_-]{43}$/))
+const Origin = Schema.String.check(Schema.isPattern(/^https?:\/\/[^/\s]+$/u))
+const Coordinate = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_-]{43}$/u))
 
 /** One enrolled passkey: which member it belongs to, and the public key to check it with. */
 export const Passkey = Schema.Struct({

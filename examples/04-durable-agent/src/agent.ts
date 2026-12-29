@@ -1,4 +1,4 @@
-import { Hera, HeraAgentModels, type HeraAgentReceipt, type HeraAgentSubmit } from "@sibylline-labs/hera/agent"
+import { Hera, type HeraAgentReceipt, type HeraAgentSubmit } from "@sibylline-labs/hera/agent"
 import type { Note, OperationId, RunStatus, RunView } from "./contract.ts"
 import { egressConfig, type Env, telemetryConfig } from "./env.ts"
 import { MIGRATIONS, notesTools } from "./tools.ts"
@@ -21,8 +21,9 @@ export class NotesAgent extends Hera.agent<Env>({
   instructions:
     "You turn a message into notes. Save each fact with save_note. Flag each open question with flag_follow_up. Then answer with one short sentence.",
   tools: notesTools,
-  model: HeraAgentModels.default,
-  fallback: HeraAgentModels.fallback,
+  // A tier and an effort, never a model id: Hera maps the tier to a model.
+  model: { tier: "flash", effort: "low" },
+  fallback: { tier: "general", effort: "low" },
   egress: egressConfig,
   telemetry: telemetryConfig,
   durableObject: { migrations: MIGRATIONS },
@@ -87,7 +88,8 @@ export class NotesAgent extends Hera.agent<Env>({
       agent: AGENT,
       conversationId: session,
       provider: "google",
-      model: HeraAgentModels.default.id,
+      // The model that answered, which is the fallback's when the primary failed.
+      model: usage.at(-1)?.model ?? "unmetered",
       usage: {
         inputTokens: usage.reduce((sum, row) => sum + row.inputTokens, 0),
         outputTokens: usage.reduce((sum, row) => sum + row.candidatesTokens + row.thoughtsTokens, 0),

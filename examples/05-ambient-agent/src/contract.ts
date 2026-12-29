@@ -2,7 +2,7 @@ import * as Schema from "effect/Schema"
 import { HeraError, OrgId } from "@sibylline-labs/hera"
 
 /** An id from the chat platform: a room, a thread, a message or an event. */
-export const ChatId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_.:-]{1,128}$/)).pipe(Schema.brand("ChatId"))
+export const ChatId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_.:-]{1,128}$/u)).pipe(Schema.brand("ChatId"))
 export type ChatId = typeof ChatId.Type
 
 /** The text bound sits here, at the source: the burst window never truncates a payload. */

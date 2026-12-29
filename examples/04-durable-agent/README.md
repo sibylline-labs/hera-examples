@@ -1,6 +1,6 @@
 # 04: Durable agent
 
-An agent that outlives its process. `Hera.agent` hosts it in a Durable Object, one object per org. A submit returns as soon as the prompt is stored. The run then continues on the object's alarm, so a restart in the middle picks up where it stopped. The agent has two typed tools, each safe to run twice. Every model request is metered, and each run can be exported as OpenTelemetry spans.
+An agent that outlives its process. `Hera.agent` hosts it in a Durable Object, one object per org. A submit returns as soon as the prompt is stored. The run then continues on the object's alarm, so a restart in the middle picks up where it stopped. The agent has two typed tools, each safe to run twice. Every model request is metered, and each run can be exported as OpenTelemetry spans. The agent asks for a model tier and an effort (`flash` at `low`, falling back to `general`), and Hera picks the model.
 
 ## Files
 

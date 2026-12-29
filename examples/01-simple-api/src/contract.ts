@@ -2,7 +2,7 @@ import * as Schema from "effect/Schema"
 import { HeraError } from "@sibylline-labs/hera"
 
 /** A catalogue SKU: lowercase words joined by dashes. */
-export const Sku = Schema.String.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).pipe(Schema.brand("Sku"))
+export const Sku = Schema.String.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u)).pipe(Schema.brand("Sku"))
 export type Sku = typeof Sku.Type
 
 export const Product = Schema.Struct({

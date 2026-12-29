@@ -25,13 +25,6 @@ const readDelivery = Hera.fn("Webhook.read")(function* (request: Request) {
 /**
  * Verifies a delivery, maps it to a content-free envelope and queues it. Nothing is parsed before
  * the signature holds, and every refusal is the same 401: the reason goes to the log only.
- *
- * The inbound hop is plain HTTP with no Hera flow behind it, so a pragma declares its edge:
- *
- * @pragma:consumes
- *   from: executor
- *   consumes: [executor.app_event]
- *   role: relay
  */
 export const receiveDelivery = Hera.fn("Webhook.receive")(function* (request: Request, env: Env) {
   const body = yield* readDelivery(request)

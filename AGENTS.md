@@ -18,7 +18,8 @@ Open the file named here before you write the same thing elsewhere. Match its sh
 | An agent that watches a stream | `examples/05-ambient-agent/src/` |
 | A signed webhook | `examples/05-ambient-agent/src/` (HMAC), `examples/06-event-driven-bus/src/webhook.ts` (Standard Webhooks) |
 | A queue producer and consumer | `examples/06-event-driven-bus/src/flows.ts`, `src/consumer.ts` |
-| Event flow declarations | `examples/06-event-driven-bus/src/flows.ts`, `pragma.yaml` |
+| Event flow declarations | `examples/06-event-driven-bus/src/flows.ts` |
+| Architecture declarations (`pragma`) | `examples/06-event-driven-bus/pragma.ts`, `src/boundaries.ts`, the root `pragma.ts` |
 | Proof-of-possession auth | `examples/07-mandate-edge-auth/src/` |
 | A test on workerd | any `examples/*/test/`, with `vitest.config.ts` beside it |
 | A deploy stack | any `examples/*/alchemy.run.ts` |

@@ -1,9 +1,8 @@
 import { Hera } from "@sibylline-labs/hera"
 
 /**
- * The event flows, stated once. The producer and consumer below are typed from them, and pragma
- * reads the same literals to draw the graph's edges, so no comment has to repeat them. Keep every
- * value a literal: pragma never runs this file. The queue names match `alchemy.run.ts`.
+ * The event flows, stated once: the producer and consumer are typed from them. The queue names
+ * match `alchemy.run.ts`, and `pragma.ts` states the same hops for the graph.
  */
 export const wakesOut = Hera.defineEventProducer({ queue: "wake-events", emits: ["executor.event@1"] })
 

@@ -3,7 +3,7 @@ import { HeraError, OrgId } from "@sibylline-labs/hera"
 
 export const SERVICE = "orders"
 
-export const OrderId = Schema.String.check(Schema.isPattern(/^ord_[a-z0-9]{3,32}$/)).pipe(Schema.brand("OrderId"))
+export const OrderId = Schema.String.check(Schema.isPattern(/^ord_[a-z0-9]{3,32}$/u)).pipe(Schema.brand("OrderId"))
 export type OrderId = typeof OrderId.Type
 
 export const NewOrder = Schema.Struct({

@@ -19,7 +19,7 @@ export interface Env {
   readonly ALCHEMY_STAGE?: string
 }
 
-const PathSegment = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_-]+$/))
+const PathSegment = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_-]+$/u))
 
 const EGRESS = [
   HeraConfig.secret("CF_ACCOUNT_ID", PathSegment),

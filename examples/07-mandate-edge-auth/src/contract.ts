@@ -2,7 +2,7 @@ import * as Schema from "effect/Schema"
 import { HeraError } from "@sibylline-labs/hera"
 import type { VerifyHttpErrorCode } from "@sibylline-labs/mandate"
 
-export const ReportId = Schema.String.check(Schema.isPattern(/^rpt_[a-z0-9]{4,32}$/)).pipe(Schema.brand("ReportId"))
+export const ReportId = Schema.String.check(Schema.isPattern(/^rpt_[a-z0-9]{4,32}$/u)).pipe(Schema.brand("ReportId"))
 export type ReportId = typeof ReportId.Type
 
 export const ReportParams = Schema.Struct({ id: ReportId })

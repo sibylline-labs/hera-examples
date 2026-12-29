@@ -24,7 +24,7 @@
     "deploy": "alchemy deploy"
   },
   "dependencies": {
-    "@sibylline-labs/hera": "0.3.0",
+    "@sibylline-labs/hera": "0.4.1",
     "effect": "4.2.1"
   },
   "devDependencies": {
