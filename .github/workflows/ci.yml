@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'sib-4vcpu' || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,11 +30,4 @@ jobs:
           node-version: "24"
           package-manager-cache: false
       - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      # Hera's ast-grep rules in every example, the repo rules, and a canary that proves they fire.
-      - run: bun run lint
-      # Worker suites run on workerd.
-      - run: bun run test
-      # Boots each alchemy.run.ts locally, with no Cloudflare account, and probes /healthz.
-      - run: bun run smoke
-      - run: bun run scrub-check
+      - run: bun scripts/ci.ts
