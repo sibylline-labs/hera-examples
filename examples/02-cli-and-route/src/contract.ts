@@ -7,7 +7,7 @@ import type { HalLinks } from "@sibylline-labs/hera/hal"
  * return the same `Widget`, and steer to the same next step: an `href` for an HTTP client and a
  * `verb` for an agent driving the CLI.
  */
-export const WidgetId = Schema.String.check(Schema.isPattern(/^w_[a-z0-9]{3,32}$/)).pipe(Schema.brand("WidgetId"))
+export const WidgetId = Schema.String.check(Schema.isPattern(/^w_[a-z0-9]{3,32}$/u)).pipe(Schema.brand("WidgetId"))
 export type WidgetId = typeof WidgetId.Type
 
 export const Widget = Schema.Struct({

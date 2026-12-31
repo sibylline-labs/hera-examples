@@ -1,6 +1,6 @@
 # 06 · Event-driven bus
 
-A signed webhook becomes one wake for a sleeping agent. The Worker verifies an Executor MCP Events delivery, maps it to a content-free `bus-envelope@1`, and sends it to a Cloudflare Queue through a typed producer. The consumer records each event once in a Durable Object, then publishes an `agent.nudge` to an agent bus if you configured one. The producer and consumer are declared as data, so `pragma` can draw the event graph from the code.
+A signed webhook becomes one wake for a sleeping agent. The Worker verifies an Executor MCP Events delivery, maps it to a content-free `bus-envelope@1`, and sends it to a Cloudflare Queue through a typed producer. The consumer records each event once in a Durable Object, then publishes an `agent.nudge` to an agent bus if you configured one. The doors, clients, keys and the signature check are declared as data, so `pragma` can draw and check the service's graph.
 
 ```
 Executor ──signed POST──▶ webhook ──▶ queue ──▶ consumer ──▶ inbox (dedupe + record)
@@ -15,12 +15,13 @@ Executor ──signed POST──▶ webhook ──▶ queue ──▶ consumer �
 | `src/flows.ts` | The event flows: what is produced, what is consumed, which queue |
 | `src/contract.ts` | The envelope and wake schemas, and the dedupe key |
 | `src/env.ts` | The bindings and the three optional values, with `@pragma:key` |
-| `src/webhook.ts` | Verify, map, produce. Carries the `@pragma:consumes` for the inbound hop |
+| `src/boundaries.ts` | The trust step: a delivery is raw until its signature holds |
+| `src/webhook.ts` | Verify, map, produce |
 | `src/consumer.ts` | The queue consumer |
 | `src/inbox.ts` | The `KeyedDurableObject` that records each event once |
 | `src/nudge.ts` | The outbound bus message |
 | `src/worker.ts` | Routes, doors and the Worker's exports |
-| `pragma.yaml` | Opts `src/` into the graph |
+| `pragma.ts` | What the service accepts, calls and reads. The repository's root `pragma.ts` names the estate |
 | `alchemy.run.ts` | The Worker, both queues, the consumer and the inbox binding |
 
 ## Routes
@@ -34,7 +35,7 @@ Executor ──signed POST──▶ webhook ──▶ queue ──▶ consumer �
 ```bash
 bun run test     # on workerd, with a real queue and Durable Object
 bun run dev      # local, no Cloudflare account needed
-bun run pragma   # lint the declared event flows
+bun run pragma   # lint the declared boundaries
 ```
 
 `bun run pragma` runs `pragma lint` from this directory. It needs `ast-grep` on your `PATH`, which `bun run` provides from this example's dependencies.
@@ -64,6 +65,6 @@ yield* Hera.queueProducer(wakesOut).send(env.WAKE_EVENTS, "executor.event@1", en
 Hera.queueConsumer({ name: "Wakes.consume", flow: wakesIn, schema: Envelope, handler })
 ```
 
-Do not add a pragma comment for an edge a flow already states: `pragma lint` rejects it as `emits-derived-redundant` or `consumes-derived-redundant`. Keep comments for hops with no flow object, like the inbound webhook.
+`pragma` does not read these flows. State each door and outbound hop in `pragma.ts` too, and change both together.
 
 Delivery is at least once. Record the event under its id first, do the side effect second, and mark it done third. A retry then repeats only what did not finish. If the Worker stops between the second and third steps the nudge is sent again with the same publish id.

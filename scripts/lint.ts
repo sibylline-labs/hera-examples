@@ -1,6 +1,6 @@
 /**
  * Lints every example with Hera's ast-grep rules (from the example's own sgconfig.yml), runs the
- * repo rules and their tests from the root, and first proves the Hera rules fire on a planted
+ * repo rules and their tests from the root, checks the `pragma.ts` declarations, and first proves the Hera rules fire on a planted
  * violation, so a config that matches nothing cannot pass as clean.
  */
 import { spawnSync } from "node:child_process"
@@ -34,6 +34,9 @@ for (const args of [["scan"], ["test", "--skip-snapshot-tests"]]) {
   const out = run(args, ROOT)
   if (out.status !== 0) failures.push(`repo rules (ast-grep ${args.join(" ")}):\n${out.text}`)
 }
+
+const pragma = spawnSync(join(ROOT, "node_modules", ".bin", "pragma"), ["lint", ".", "--strict"], { cwd: ROOT, encoding: "utf8" })
+if (pragma.status !== 0) failures.push(`pragma lint:\n${pragma.stdout}${pragma.stderr}`)
 
 for (const example of selected(process.argv.slice(2))) {
   const out = run(["scan"], example.dir)

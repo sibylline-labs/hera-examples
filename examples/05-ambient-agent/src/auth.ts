@@ -6,7 +6,7 @@ import type { HeraAuthResolver } from "@sibylline-labs/hera/routes"
 
 /** The operator's bearer, and the org it acts on. The token proves the operator, who may name any org. */
 const OperatorHeaders = Schema.Struct({
-  authorization: Schema.String.check(Schema.isPattern(/^Bearer \S+$/)),
+  authorization: Schema.String.check(Schema.isPattern(/^Bearer \S+$/u)),
   "x-org-id": OrgId,
 })
 const decodeHeaders = Schema.decodeUnknownOption(OperatorHeaders)

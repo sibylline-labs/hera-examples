@@ -111,9 +111,9 @@ describe("telemetry", () => {
           .flatMap((resource) => resource.scopeSpans)
           .flatMap((scope) => scope.spans)
         expect(found.map((span) => span.name).sort()).toEqual([
-          "chat gemma-4-26b-a4b-it",
-          "chat gemma-4-26b-a4b-it",
-          "chat gemma-4-26b-a4b-it",
+          "chat gemini-helium",
+          "chat gemini-helium",
+          "chat gemini-helium",
           "execute_tool flag_follow_up",
           "execute_tool save_note",
           "invoke_agent notes",

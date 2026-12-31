@@ -15,7 +15,7 @@
     "@earendil-works/pi-ai": "1.4.0",
     "@earendil-works/pi-durable": "1.4.0",
     "@earendil-works/pi-telemetry": "1.4.0",
-    "@sibylline-labs/hera": "0.3.0",
+    "@sibylline-labs/hera": "0.4.1",
     "agents": "0.30.1",
     "effect": "4.2.1"
   },
